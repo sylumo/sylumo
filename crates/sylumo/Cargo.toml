@@ -5,7 +5,6 @@ edition.workspace = true
 description = "Sylumo - utilitarian retained-mode UI toolkit for Rust"
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 documentation = "https://docs.rs/sylumo"
 readme = "../../README.md"
 keywords = ["ui", "gui", "retained", "framework", "unicode"]
@@ -34,13 +33,13 @@ name = "sylumo"
 path = "src/lib.rs"
 
 [dependencies]
-sylumo-core = { path = "../sylumo-core" }
-sylumo-draw = { path = "../sylumo-draw", default-features = false }
-sylumo-ui = { path = "../sylumo-ui", default-features = false }
-sylumo-platform = { path = "../sylumo-platform" }
-sylumo-x11 = { path = "../sylumo-x11", optional = true }
-sylumo-wayland = { path = "../sylumo-wayland", optional = true }
-sylumo-win32 = { path = "../sylumo-win32", optional = true }
-sylumo-macos = { path = "../sylumo-macos", optional = true }
-sylumo-android = { path = "../sylumo-android", optional = true }
-sylumo-ios = { path = "../sylumo-ios", optional = true }
+sylumo-core = { workspace = true }
+sylumo-draw = { workspace = true, default-features = false }
+sylumo-ui = { workspace = true, default-features = false }
+sylumo-platform = { workspace = true }
+sylumo-x11 = { workspace = true, optional = true }
+sylumo-wayland = { workspace = true, optional = true }
+sylumo-win32 = { workspace = true, optional = true }
+sylumo-macos = { workspace = true, optional = true }
+sylumo-android = { workspace = true, optional = true }
+sylumo-ios = { workspace = true, optional = true }

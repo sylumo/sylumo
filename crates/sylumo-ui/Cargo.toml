@@ -4,7 +4,6 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 documentation = "https://docs.rs/sylumo-ui"
 description = "Sylumo widgets and UI runtime types"
 
@@ -19,5 +18,5 @@ harfbuzz = ["sylumo-draw/harfbuzz"]
 bidi = ["sylumo-draw/bidi"]
 
 [dependencies]
-sylumo-core = { path = "../sylumo-core" }
-sylumo-draw = { path = "../sylumo-draw", default-features = false }
+sylumo-core = { workspace = true }
+sylumo-draw = { workspace = true, default-features = false }

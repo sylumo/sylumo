@@ -4,11 +4,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 documentation = "https://docs.rs/sylumo-platform"
 description = "Sylumo platform trait"
 
 [dependencies]
-sylumo-core = { path = "../sylumo-core" }
-sylumo-draw = { path = "../sylumo-draw" }
-sylumo-ui = { path = "../sylumo-ui" }
+sylumo-core = { workspace = true }
+sylumo-draw = { workspace = true }
+sylumo-ui = { workspace = true }

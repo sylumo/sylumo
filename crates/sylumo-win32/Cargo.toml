@@ -4,12 +4,11 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 documentation = "https://docs.rs/sylumo-win32"
 description = "Sylumo sylumo-win32 backend"
 
 [target.'cfg(target_os = "windows")'.dependencies]
-sylumo-core = { path = "../sylumo-core" }
-sylumo-draw = { path = "../sylumo-draw" }
-sylumo-ui = { path = "../sylumo-ui" }
-sylumo-platform = { path = "../sylumo-platform" }
+sylumo-core = { workspace = true }
+sylumo-draw = { workspace = true }
+sylumo-ui = { workspace = true }
+sylumo-platform = { workspace = true }
