@@ -335,6 +335,7 @@ impl Connection {
     }
 
     /// Wraps an already-connected stream (tests: socketpair with a fake compositor).
+    #[cfg(test)]
     pub fn from_stream(stream: UnixStream) -> Result<Self> {
         let mut conn = Self::new(stream);
         conn.objects.insert(WL_DISPLAY_ID, ObjectKind::Display);

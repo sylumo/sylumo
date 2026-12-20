@@ -24,7 +24,7 @@ struct FileSpec {
 const FILES: &[FileSpec] = &[
     FileSpec {
         path: "Cargo.toml",
-        body: include_str!("../templates/Cargo.toml"),
+        body: include_str!("../templates/Cargo.toml.in"),
         executable: false,
     },
     FileSpec {
@@ -269,7 +269,7 @@ impl Vars {
                     fs::canonicalize(path).map_err(|e| format!("cannot resolve --path: {e}"))?;
                 format!("path = \"{}\"", escape_toml(&abs))
             }
-            None => "version = \"0.1.0-alpha\"".into(),
+            None => format!("version = \"{}\"", env!("CARGO_PKG_VERSION")),
         };
         Ok(Self {
             name: name.to_string(),

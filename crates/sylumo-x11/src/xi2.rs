@@ -11,7 +11,7 @@
 //!
 //! The parsing core ([`scroll_notches`]) is pure and covered by unit tests; the live event path needs a smooth-scroll device and is checked manually.
 
-#![allow(non_camel_case_types, dead_code)]
+#![allow(non_camel_case_types)]
 
 use super::ffi::*;
 use std::os::raw::{c_char, c_double, c_int, c_uchar, c_ulong, c_void};

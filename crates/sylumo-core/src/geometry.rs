@@ -252,14 +252,6 @@ impl Scale {
     pub fn to_logical(self, physical: i32) -> f32 {
         physical as f32 / self.dpi
     }
-
-    /// Converts a logical size to physical pixels.
-    pub fn size_to_physical(self, size: Size) -> (u32, u32) {
-        (
-            self.to_physical(size.width).max(0) as u32,
-            self.to_physical(size.height).max(0) as u32,
-        )
-    }
 }
 
 #[cfg(test)]

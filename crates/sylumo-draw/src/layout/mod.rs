@@ -1,6 +1,6 @@
 //! Constraint-based layout engine.
 
-use sylumo_core::geometry::{Insets, Point, Rect, Size};
+use sylumo_core::geometry::{Insets, Point, Size};
 use sylumo_core::style::Theme;
 
 /// Layout constraints passed from parent to child.
@@ -141,11 +141,6 @@ impl<'a> LayoutCx<'a> {
             ime_insets: self.ime_insets,
         }
     }
-}
-
-#[derive(Debug, Clone, Copy, Default)]
-pub struct LayoutOutput {
-    pub bounds: Rect,
 }
 
 pub fn flex_main_offsets(

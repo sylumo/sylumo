@@ -3,7 +3,7 @@
 //! Links `libharfbuzz` through FFI and uses embedded IBM Plex via `hb_blob` / `hb_face` / `hb_font`.
 //! OS fallback fonts may still be used for CJK and emoji. There are no Cargo dependencies.
 
-#![allow(non_camel_case_types, dead_code)]
+#![allow(non_camel_case_types)]
 
 use crate::text::shaper::{GlyphInfo, GlyphRun, GlyphSource, shape_simple};
 use std::os::raw::{c_char, c_uint, c_void};
@@ -11,20 +11,15 @@ use std::ptr;
 
 /// Shapes `text` through HarfBuzz if it is linked, otherwise uses simple shaping.
 pub fn shape(text: &str, px_size: f32) -> GlyphRun {
-    #[cfg(feature = "harfbuzz")]
-    {
-        if let Some(run) = try_harfbuzz_shape(text, px_size) {
-            return run;
-        }
+    if let Some(run) = try_harfbuzz_shape(text, px_size) {
+        return run;
     }
     shape_simple(text, px_size)
 }
 
-#[cfg(feature = "harfbuzz")]
 mod ffi {
     use super::*;
 
-    pub type hb_bool_t = c_uint;
     pub type hb_codepoint_t = u32;
     pub type hb_position_t = i32;
     pub type hb_mask_t = u32;
@@ -87,7 +82,6 @@ mod ffi {
             features: *const hb_feature_t,
             num_features: c_uint,
         );
-        pub fn hb_buffer_get_length(buffer: *mut c_void) -> c_uint;
         pub fn hb_buffer_get_glyph_infos(
             buffer: *mut c_void,
             length: *mut c_uint,
@@ -101,7 +95,6 @@ mod ffi {
     pub const HB_MEMORY_MODE_READONLY: c_uint = 0;
 }
 
-#[cfg(feature = "harfbuzz")]
 fn try_harfbuzz_shape(text: &str, px_size: f32) -> Option<GlyphRun> {
     use ffi::*;
     if text.is_empty() {
@@ -200,12 +193,6 @@ fn try_harfbuzz_shape(text: &str, px_size: f32) -> Option<GlyphRun> {
             line_height: px_size * 1.2,
         })
     }
-}
-
-#[cfg(not(feature = "harfbuzz"))]
-#[allow(dead_code)]
-fn try_harfbuzz_shape(_text: &str, _px_size: f32) -> Option<GlyphRun> {
-    None
 }
 
 #[cfg(all(test, feature = "harfbuzz", feature = "sys-fonts"))]

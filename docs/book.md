@@ -44,7 +44,6 @@ Each frame is deterministic: **layout (when needed) -> events -> layout -> paint
 - **`EventCx`** is the per-event context: pointer position, focus, capture, hover, cursor hint, clipboard (`clipboard_set` / `clipboard_get`), `dt`, `scale`, `safe_insets`, `ime_insets`, `from_touch`, and focus-trap requests.
 - **Core services** (re-exported at the crate root):
   - `focus::FocusManager` - Tab order, modal focus traps, restore-on-close.
-  - `hit_test` - point -> widget helpers.
   - `overlay::OverlayHost` - popups / menus / toasts layered above the root. Unhandled `Back` pops the top overlay.
   - `gesture` - tap / long-press / pan with a 10 px slop.
   - `locale::Locale` - language tag, RTL hint, locale-neutral formatting.

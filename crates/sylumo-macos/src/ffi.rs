@@ -7,7 +7,6 @@
     non_camel_case_types,
     non_snake_case,
     non_upper_case_globals,
-    dead_code,
     improper_ctypes,
     clashing_extern_declarations
 )]
@@ -18,9 +17,6 @@ pub type Id = *mut c_void;
 pub type Class = *mut c_void;
 pub type Sel = *const c_char;
 pub type IMP = usize;
-
-pub const YES: bool = true;
-pub const NO: bool = false;
 
 // `objc_msgSend` is declared per signature via `#[link_name = "objc_msgSend"]`.
 #[link(name = "objc", kind = "framework")]
@@ -52,21 +48,6 @@ unsafe extern "C-unwind" {
     pub fn msg_send_void_id(receiver: Id, sel: Sel, arg: Id);
 
     #[link_name = "objc_msgSend"]
-    pub fn msg_send_void_sel(receiver: Id, sel: Sel, arg: Sel);
-
-    #[link_name = "objc_msgSend"]
-    pub fn msg_send_void_u64(receiver: Id, sel: Sel, arg: u64);
-
-    #[link_name = "objc_msgSend"]
-    pub fn msg_send_void_u64_u64(receiver: Id, sel: Sel, a: u64, b: u64);
-
-    #[link_name = "objc_msgSend"]
-    pub fn msg_send_void_rect(receiver: Id, sel: Sel, rect: NSRect);
-
-    #[link_name = "objc_msgSend"]
-    pub fn msg_send_void_f64_f64(receiver: Id, sel: Sel, w: c_double, h: c_double);
-
-    #[link_name = "objc_msgSend"]
     pub fn msg_send_u64(receiver: Id, sel: Sel) -> u64;
 
     #[link_name = "objc_msgSend"]
@@ -76,13 +57,7 @@ unsafe extern "C-unwind" {
     pub fn msg_send_id_id(receiver: Id, sel: Sel, arg: Id) -> Id;
 
     #[link_name = "objc_msgSend"]
-    pub fn msg_send_id_sel(receiver: Id, sel: Sel, a: Sel, b: Id) -> Id;
-
-    #[link_name = "objc_msgSend"]
     pub fn msg_send_point(receiver: Id, sel: Sel) -> NSPoint;
-
-    #[link_name = "objc_msgSend"]
-    pub fn msg_send_void_point(receiver: Id, sel: Sel, point: NSPoint);
 
     #[link_name = "objc_msgSend"]
     pub fn msg_send_void_event(receiver: Id, sel: Sel, event: Id);
@@ -200,17 +175,6 @@ pub const NSWindowStyleMaskResizable: u64 = 1 << 3;
 pub const NSApplicationActivationPolicyRegular: isize = 0;
 
 pub const NSEventMaskAny: u64 = u64::MAX;
-pub const NSEventMaskKeyDown: u64 = 1 << 10;
-pub const NSEventMaskKeyUp: u64 = 1 << 11;
-pub const NSEventMaskLeftMouseDown: u64 = 1 << 1;
-pub const NSEventMaskLeftMouseUp: u64 = 1 << 2;
-pub const NSEventMaskRightMouseDown: u64 = 1 << 3;
-pub const NSEventMaskRightMouseUp: u64 = 1 << 4;
-pub const NSEventMaskOtherMouseDown: u64 = 1 << 25;
-pub const NSEventMaskOtherMouseUp: u64 = 1 << 26;
-pub const NSEventMaskMouseMoved: u64 = 1 << 5;
-pub const NSEventMaskScrollWheel: u64 = 1 << 22;
-pub const NSEventMaskLeftMouseDragged: u64 = 1 << 6;
 
 /// `NSRange` (location, length) as `NSUInteger`.
 #[repr(C)]
@@ -223,20 +187,7 @@ pub struct NSRange {
 /// `NSNotFound`.
 pub const NSNotFound: usize = isize::MAX as usize;
 
-pub const NSUTF8StringEncoding: u64 = 4;
 pub const OBJC_ASSOCIATION_ASSIGN: c_uint = 0;
 
 pub const kCGImageAlphaPremultipliedLast: u32 = 1;
 pub const kCGRenderingIntentDefault: c_int = 0;
-
-pub const NSKeyDown: u64 = 10;
-pub const NSKeyUp: u64 = 11;
-pub const NSLeftMouseDown: u64 = 1;
-pub const NSLeftMouseUp: u64 = 2;
-pub const NSRightMouseDown: u64 = 3;
-pub const NSRightMouseUp: u64 = 4;
-pub const NSOtherMouseDown: u64 = 25;
-pub const NSOtherMouseUp: u64 = 26;
-pub const NSMouseMoved: u64 = 5;
-pub const NSScrollWheel: u64 = 22;
-pub const NSLeftMouseDragged: u64 = 6;

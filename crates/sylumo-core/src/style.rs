@@ -1,7 +1,6 @@
-//! Utilitarian design tokens, borders, and themes.
+//! Utilitarian design tokens and themes.
 
 use crate::color::Color;
-use crate::geometry::Insets;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Cursor {
@@ -26,68 +25,6 @@ impl Radius {
 
     pub const fn new(value: f32) -> Self {
         Self { value }
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Border {
-    pub width: f32,
-    pub color: Color,
-}
-
-impl Default for Border {
-    fn default() -> Self {
-        Self {
-            width: 0.0,
-            color: Color::TRANSPARENT,
-        }
-    }
-}
-
-impl Border {
-    pub const fn new(width: f32, color: Color) -> Self {
-        Self { width, color }
-    }
-}
-
-/// Simple solid drop shadow without blur.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Shadow {
-    pub offset_x: f32,
-    pub offset_y: f32,
-    pub color: Color,
-}
-
-impl Default for Shadow {
-    fn default() -> Self {
-        Self {
-            offset_x: 0.0,
-            offset_y: 0.0,
-            color: Color::TRANSPARENT,
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Style {
-    pub padding: Insets,
-    pub margin: Insets,
-    pub background: Color,
-    pub border: Border,
-    pub radius: Radius,
-    pub cursor: Cursor,
-}
-
-impl Default for Style {
-    fn default() -> Self {
-        Self {
-            padding: Insets::ZERO,
-            margin: Insets::ZERO,
-            background: Color::TRANSPARENT,
-            border: Border::default(),
-            radius: Radius::UTIL,
-            cursor: Cursor::Default,
-        }
     }
 }
 
@@ -200,49 +137,6 @@ impl TypeScale {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct FontSizes {
-    /// Caption size.
-    pub caption: f32,
-    pub body: f32,
-    pub label: f32,
-    pub title: f32,
-    /// Display or large heading size.
-    pub display: f32,
-}
-
-impl Default for FontSizes {
-    fn default() -> Self {
-        Self {
-            caption: 11.0,
-            body: 13.0,
-            label: 13.0,
-            title: 16.0,
-            display: 22.0,
-        }
-    }
-}
-
-/// Preferred font-family roles for a theme.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct FontFamilyPref {
-    /// Sans-serif UI family.
-    pub sans: String,
-    pub mono: String,
-    pub emoji: String,
-}
-
-impl FontFamilyPref {
-    /// Utilitarian defaults: bundled IBM Plex plus optional OS emoji.
-    pub fn util() -> Self {
-        Self {
-            sans: "IBM Plex Sans".into(),
-            mono: "IBM Plex Mono".into(),
-            emoji: "Noto Color Emoji".into(),
-        }
-    }
-}
-
 /// Application theme with a utilitarian palette.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Theme {
@@ -263,7 +157,6 @@ pub struct Theme {
     pub control_hover: Color,
     pub control_active: Color,
     pub control_disabled: Color,
-    pub fonts: FontSizes,
     /// Base spacing unit. Compact uses 4 and comfortable uses 8.
     pub space: f32,
     pub density: Density,
@@ -271,8 +164,7 @@ pub struct Theme {
     pub border_width: f32,
     pub focus_ring: f32,
     pub reduce_motion: bool,
-    pub font_family: FontFamilyPref,
-    /// Right-to-left layout. `Row` reverses children and `Padding` mirrors left and right insets. See [`Theme::with_rtl`] and [`Theme::auto_rtl`].
+    /// Right-to-left layout. `Row` reverses children and `Padding` mirrors left and right insets. See [`Theme::with_rtl`] and [`Theme::with_locale`].
     pub rtl: bool,
 }
 
@@ -287,11 +179,6 @@ impl Theme {
     pub fn with_locale(self, locale: &crate::locale::Locale) -> Self {
         let rtl = locale.is_rtl();
         self.with_rtl(rtl)
-    }
-
-    /// Sets the RTL flag from the process environment (`LC_ALL` / `LANG`).
-    pub fn auto_rtl(self) -> Self {
-        self.with_locale(&crate::locale::Locale::from_env())
     }
 
     pub fn util_light() -> Self {
@@ -312,14 +199,12 @@ impl Theme {
             control_hover: Color::from_rgb(245, 245, 245),
             control_active: Color::from_rgb(229, 229, 229),
             control_disabled: Color::from_rgb(245, 245, 245),
-            fonts: FontSizes::default(),
             space: 8.0,
             density: Density::Comfortable,
             radius: Radius::UTIL,
             border_width: 1.0,
             focus_ring: 2.0,
             reduce_motion: false,
-            font_family: FontFamilyPref::util(),
             rtl: false,
         }
     }
@@ -342,14 +227,12 @@ impl Theme {
             control_hover: Color::from_rgb(32, 36, 46),
             control_active: Color::from_rgb(46, 52, 66),
             control_disabled: Color::from_rgb(28, 31, 38),
-            fonts: FontSizes::default(),
             space: 8.0,
             density: Density::Comfortable,
             radius: Radius::new(6.0),
             border_width: 1.0,
             focus_ring: 2.0,
             reduce_motion: false,
-            font_family: FontFamilyPref::util(),
             rtl: false,
         }
     }
@@ -389,26 +272,6 @@ impl Theme {
         self.space * units
     }
 
-    /// Snaps an absolute spacing value to the allowed scale 2/4/8/12/16/24/32.
-    pub fn space_token(&self, px: f32) -> f32 {
-        const SCALE: [f32; 7] = [2.0, 4.0, 8.0, 12.0, 16.0, 24.0, 32.0];
-        SCALE
-            .iter()
-            .copied()
-            .min_by(|a, b| {
-                (a - px)
-                    .abs()
-                    .partial_cmp(&(b - px).abs())
-                    .unwrap_or(std::cmp::Ordering::Equal)
-            })
-            .unwrap_or(8.0)
-    }
-
-    /// Overlay motion duration in milliseconds. Returns 0 when `reduce_motion` is set.
-    pub fn overlay_ms(&self) -> u64 {
-        if self.reduce_motion { 0 } else { 160 }
-    }
-
     /// Relative luminance of a color in sRGB.
     pub fn relative_luminance(c: Color) -> f32 {
         let lin = |u: u8| {
@@ -442,11 +305,6 @@ impl Theme {
     /// Returns whether `fg` on `bg` meets AA for body text (4.5:1).
     pub fn meets_aa(fg: Color, bg: Color) -> bool {
         Self::contrast_ratio(fg, bg) >= Self::AA_TEXT
-    }
-
-    /// Returns whether `fg` on `bg` meets AA for large text or graphics (3:1).
-    pub fn meets_aa_large(fg: Color, bg: Color) -> bool {
-        Self::contrast_ratio(fg, bg) >= Self::AA_LARGE
     }
 
     /// Returns whether `danger` text meets AA on page and elevated surfaces, and whether `danger_fg` is readable on a `danger` fill.

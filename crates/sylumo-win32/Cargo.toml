@@ -4,8 +4,12 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 documentation = "https://docs.rs/sylumo-win32"
-description = "Sylumo sylumo-win32 backend"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+description = "Sylumo Win32 backend"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 sylumo-core = { workspace = true }

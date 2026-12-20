@@ -1,4 +1,4 @@
-#![allow(non_camel_case_types, non_snake_case, dead_code)]
+#![allow(non_camel_case_types, non_snake_case)]
 use std::os::raw::{c_char, c_void};
 /// C `JNIEnv*` (pointer to the env slot). NDK headers use this in every JNI call.
 pub type JNIEnv = *mut c_void;
@@ -8,10 +8,8 @@ pub type jobject = *mut c_void;
 pub type jclass = jobject;
 pub type jstring = jobject;
 pub type jmethodID = *mut c_void;
-pub type jfieldID = *mut c_void;
 pub type jboolean = u8;
 pub type jint = i32;
-pub type jsize = i32;
 
 #[repr(C)]
 pub struct JNIInvokeInterface {

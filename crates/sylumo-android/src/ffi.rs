@@ -1,6 +1,6 @@
 //! Hand-written NDK bindings. No `ndk` / `android-activity` crates.
 
-#![allow(non_camel_case_types, non_snake_case, dead_code)]
+#![allow(non_camel_case_types, non_snake_case)]
 
 use crate::jni_sys::{JNIEnv, JavaVM, jobject};
 use std::os::raw::{c_char, c_int, c_void};
@@ -97,7 +97,6 @@ pub const ACONFIGURATION_ORIENTATION_PORT: i32 = 1;
 pub const ACONFIGURATION_UI_MODE_NIGHT_YES: i32 = 2;
 pub const ALOOPER_PREPARE_ALLOW_NON_CALLBACKS: i32 = 1;
 pub const ANDROID_LOG_INFO: i32 = 4;
-pub const ANDROID_LOG_ERROR: i32 = 6;
 pub const INPUT_LOOPER_ID: i32 = 1;
 
 #[link(name = "android")]
@@ -143,12 +142,6 @@ unsafe extern "C" {
 
     pub fn ALooper_prepare(opts: i32) -> *mut ALooper;
     pub fn ALooper_forThread() -> *mut ALooper;
-    pub fn ALooper_pollOnce(
-        timeout_ms: i32,
-        out_fd: *mut i32,
-        out_events: *mut i32,
-        out_data: *mut *mut c_void,
-    ) -> i32;
 
     pub fn AConfiguration_new() -> *mut AConfiguration;
     pub fn AConfiguration_delete(config: *mut AConfiguration);

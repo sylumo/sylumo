@@ -10,8 +10,6 @@ pub struct FocusTrap {
     pub owner: WidgetId,
     /// Focus to restore when the trap is popped.
     pub restore: Option<WidgetId>,
-    /// Focusable ids allowed inside the trap. Empty means any id registered under the owner.
-    pub allow: Vec<WidgetId>,
 }
 
 #[derive(Debug, Default)]
@@ -35,17 +33,7 @@ impl FocusManager {
     /// Pushes a modal trap and saves the current focus for later restore.
     pub fn push_trap(&mut self, owner: WidgetId) {
         let restore = self.focus;
-        self.traps.push(FocusTrap {
-            owner,
-            restore,
-            allow: Vec::new(),
-        });
-    }
-
-    pub fn set_trap_allow(&mut self, allow: Vec<WidgetId>) {
-        if let Some(t) = self.traps.last_mut() {
-            t.allow = allow;
-        }
+        self.traps.push(FocusTrap { owner, restore });
     }
 
     /// Pops the trap for `owner` if it is on top and restores the saved focus.
@@ -59,53 +47,26 @@ impl FocusManager {
         }
     }
 
-    /// Returns whether `id` may take focus under the current trap.
-    pub fn allows(&self, id: WidgetId) -> bool {
-        match self.traps.last() {
-            None => true,
-            Some(t) if t.allow.is_empty() => true,
-            Some(t) => t.allow.contains(&id) || id == t.owner,
-        }
-    }
-
-    /// Keeps only the focusable ids allowed by the current trap.
-    pub fn filter_focusables(&self, ids: &[WidgetId]) -> Vec<WidgetId> {
-        ids.iter().copied().filter(|id| self.allows(*id)).collect()
-    }
-
     pub fn tab_next(&mut self, focusables: &[WidgetId], reverse: bool) -> Option<WidgetId> {
-        let list = self.filter_focusables(focusables);
-        if list.is_empty() {
+        if focusables.is_empty() {
             return None;
         }
-        let current = self.focus.and_then(|id| list.iter().position(|x| *x == id));
+        let current = self
+            .focus
+            .and_then(|id| focusables.iter().position(|x| *x == id));
         let next = if reverse {
             match current {
-                Some(0) | None => list.len() - 1,
+                Some(0) | None => focusables.len() - 1,
                 Some(i) => i - 1,
             }
         } else {
             match current {
-                Some(i) if i + 1 < list.len() => i + 1,
+                Some(i) if i + 1 < focusables.len() => i + 1,
                 _ => 0,
             }
         };
-        self.focus = Some(list[next]);
+        self.focus = Some(focusables[next]);
         self.focus
-    }
-
-    /// Sets focus if the current trap allows it.
-    pub fn set_focus(&mut self, id: WidgetId) -> bool {
-        if self.allows(id) {
-            self.focus = Some(id);
-            true
-        } else {
-            false
-        }
-    }
-
-    pub fn clear_focus(&mut self) {
-        self.focus = None;
     }
 
     /// Remembers the current focus for a window handle id.

@@ -4,7 +4,7 @@
 //! This module links `libfreetype` through FFI and still has zero Cargo dependencies.
 //! OS fallback fonts may still be used for CJK and emoji.
 
-#![allow(non_camel_case_types, non_snake_case, dead_code)]
+#![allow(non_camel_case_types, non_snake_case)]
 
 use crate::gfx::Framebuffer;
 use std::cell::RefCell;
@@ -700,25 +700,7 @@ impl SysFont {
         }
     }
 
-    /// Draws a sequence of font glyph indices (HarfBuzz output) with pixel x-advances and offsets.
-    ///
-    /// The source text is unknown, so `.notdef` glyphs are drawn as-is; for per-character fallback use [`SysFont::draw_glyphs_with_text`].
-    pub fn draw_glyphs(
-        &self,
-        fb: &mut Framebuffer,
-        pos: Point,
-        glyphs: &[(u32, f32, f32)],
-        color: Color,
-        clip: Rect,
-    ) {
-        let with_cluster: Vec<(u32, f32, f32, usize)> = glyphs
-            .iter()
-            .map(|&(i, a, o)| (i, a, o, usize::MAX))
-            .collect();
-        self.draw_glyphs_with_text(fb, pos, "", &with_cluster, color, clip);
-    }
-
-    /// Like [`SysFont::draw_glyphs`] with `(index, advance, offset, cluster)` tuples, where `cluster` is a byte index in `text`: a `.notdef` glyph (index 0) whose character exists in an OS fallback (CJK / Noto) is drawn from that face with the fallback glyph's advance.
+    /// Draws HarfBuzz-style `(index, advance, offset, cluster)` tuples, where `cluster` is a byte index in `text`: a `.notdef` glyph (index 0) whose character exists in an OS fallback (CJK / Noto) is drawn from that face with the fallback glyph's advance.
     pub fn draw_glyphs_with_text(
         &self,
         fb: &mut Framebuffer,

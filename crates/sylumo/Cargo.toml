@@ -5,10 +5,12 @@ edition.workspace = true
 description = "Sylumo - utilitarian retained-mode UI toolkit for Rust"
 license.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 documentation = "https://docs.rs/sylumo"
-readme = "../../README.md"
+readme = "README.md"
 keywords = ["ui", "gui", "retained", "framework", "unicode"]
-categories = ["gui"]
+categories.workspace = true
+exclude = ["tests/**"]
 
 [features]
 default = ["x11", "sys-fonts"]

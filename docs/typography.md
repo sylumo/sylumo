@@ -13,7 +13,6 @@ Render **any** Unicode text: Latin, Cyrillic, CJK, Arabic/Hebrew (RTL), emoji, m
 | Shaping | `text::shaper`                     | Glyph advances (`shape` / `shape_simple`) |
 | Layout  | `text::layout`                     | Wrap, align, ellipsis                     |
 | Fonts   | `text::fallback`, `text::sys_font` | Font chain + FreeType                     |
-| Cache   | `text::cache`                      | Shaped-run cache                          |
 | Bitmap  | `text::font`                       | ASCII 8\*8 fallback / debug               |
 
 ## Features
@@ -43,7 +42,7 @@ Characters with the Unicode `Emoji_Presentation` default (`text::unicode::is_emo
 
 Text-default symbols (`✓ ★ ☀ ✔`) stay monochrome on purpose. ZWJ (`U+200D`) and variation selectors (`U+FE00..FE0F`) take no width and are not drawn.
 Grapheme segmentation keeps ZWJ sequences and flags together so selection and caret movement stay correct; the _composed_ glyph of a ZWJ sequence (e.g. a family) needs shaping (HarfBuzz + a COLR/GSUB font) and is still drawn as its component emoji.
-Advances for emoji come from the scaled strike, so measuring and painting agree. `FontFamilyPref::emoji` is still only a probe hint.
+Advances for emoji come from the scaled strike, so measuring and painting agree.
 Test: `color_emoji_blits_bgra_when_a_color_face_exists` (skips without the font).
 
 ## HiDPI
@@ -56,7 +55,6 @@ Measurement (`Font::measure_line`) stays logical; because FreeType rounds advanc
 ## Font discovery
 
 UI text uses **embedded IBM Plex Sans / Mono** (`crates/sylumo-draw/assets/fonts/`, SIL OFL) via FreeType - **no system font install**.
-Theme defaults: `FontFamilyPref { sans: "IBM Plex Sans", mono: "IBM Plex Mono", emoji: "Noto Color Emoji" }`.
 `FontChain` probes the OS for optional coverage: emoji, and **fallback faces** (Noto Sans CJK, Droid Sans Fallback, Noto Sans/Hebrew/Arabic, DejaVu Sans, PingFang, Microsoft YaHei, Android `/system/fonts/NotoSansCJK-Regular.ttc` and nearby names, iOS PingFang, ...).
 A character without a glyph in Plex (`FT_Get_Char_Index == 0`) is drawn and measured per character from the first fallback face that has it (lazily opened, cached per thread; override with `SysFont::set_fallback_paths`).
 Without such fonts installed the `.notdef` box is drawn as before; Noto CJK is never bundled.

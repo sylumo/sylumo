@@ -40,7 +40,7 @@ pub mod sys;
 
 pub use sylumo_core::{color, error, geometry, locale, style, util, window};
 pub use sylumo_draw::{gfx, layout, paint, text};
-pub use sylumo_ui::{a11y, anim, event, focus, gesture, hit_test, immediate, overlay, widget};
+pub use sylumo_ui::{a11y, anim, event, focus, gesture, immediate, overlay, widget};
 
 pub use app::Application;
 pub use color::Color;
@@ -50,8 +50,7 @@ pub use geometry::{Insets, Point, Rect, Scale, Size};
 pub use locale::{Locale, format_float, format_number};
 pub use overlay::OverlayHost;
 pub use style::{
-    Border, ContrastCheck, ControlSize, Cursor, Density, Intent, Radius, Shadow, Style, Theme,
-    TypeScale, Variant,
+    ContrastCheck, ControlSize, Cursor, Density, Intent, Radius, Theme, TypeScale, Variant,
 };
 pub use window::WindowOptions;
 

@@ -10,7 +10,9 @@
 //! Output is always RGBA8 (grayscale is expanded, alpha = 255).
 //! CMYK / YCCK files are rejected.
 
-use sylumo_core::error::{Result, SylumoError};
+use sylumo_core::error::Result;
+#[cfg(not(feature = "jpeg"))]
+use sylumo_core::error::SylumoError;
 
 /// `true` if the bytes start with the JPEG SOI marker (`FF D8 FF`).
 pub fn is_jpeg(bytes: &[u8]) -> bool {
@@ -252,14 +254,22 @@ mod libjpeg {
                 .ok_or_else(|| SylumoError::Invalid("jpeg: image too large".into()))?;
             let mut rgba = vec![0u8; rgb_len];
             let mut row = vec![0u8; w as usize * 3];
-            while (*head).output_scanline < (*head).output_height {
+            loop {
+                if (*head).output_scanline >= (*head).output_height {
+                    break;
+                }
                 let y = (*head).output_scanline as usize;
                 let mut ptr = row.as_mut_ptr();
                 if jpeg_read_scanlines(head, &mut ptr, 1) != 1 {
                     return Err(SylumoError::Invalid("jpeg: truncated scanline data".into()));
                 }
                 let dst = &mut rgba[y * w as usize * 4..(y + 1) * w as usize * 4];
-                for (d, s) in dst.chunks_exact_mut(4).zip(row.chunks_exact(3)) {
+                for (d, s) in dst
+                    .as_chunks_mut::<4>()
+                    .0
+                    .iter_mut()
+                    .zip(row.as_chunks::<3>().0)
+                {
                     d[..3].copy_from_slice(s);
                     d[3] = 255;
                 }
@@ -273,6 +283,8 @@ mod libjpeg {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(feature = "jpeg")]
+    use sylumo_core::error::SylumoError;
 
     /// 16x16, red / green / blue / white quadrants, 4:4:4, q95.
     const TINY_JPEG: &[u8] = &[
@@ -366,11 +378,11 @@ mod tests {
     /// `true` (and a note on stderr) if the linked libjpeg has an ABI we could not recognize - such environments are skipped instead of failing.
     #[cfg(feature = "jpeg")]
     fn skip_unsupported<T>(r: &Result<T>) -> bool {
-        if let Err(SylumoError::Invalid(m)) = r {
-            if m.contains("unsupported libjpeg ABI") {
-                eprintln!("skipping: {m}");
-                return true;
-            }
+        if let Err(SylumoError::Invalid(m)) = r
+            && m.contains("unsupported libjpeg ABI")
+        {
+            eprintln!("skipping: {m}");
+            return true;
         }
         false
     }
@@ -411,7 +423,7 @@ mod tests {
         }
         let (w, h, px) = r.unwrap();
         assert_eq!((w, h), (8, 8));
-        for p in px.chunks_exact(4) {
+        for p in px.as_chunks::<4>().0 {
             assert!((p[0] as i32 - 128).abs() <= 3 && p[0] == p[1] && p[1] == p[2] && p[3] == 255);
         }
     }

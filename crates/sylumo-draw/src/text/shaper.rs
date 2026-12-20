@@ -93,7 +93,7 @@ pub fn shape_with_sys_font(text: &str, px_size: f32, font: &crate::text::SysFont
 pub fn shape(text: &str, px_size: f32) -> GlyphRun {
     #[cfg(feature = "harfbuzz")]
     {
-        return crate::text::harfbuzz::shape(text, px_size);
+        crate::text::harfbuzz::shape(text, px_size)
     }
     #[cfg(not(feature = "harfbuzz"))]
     {

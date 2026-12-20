@@ -12,7 +12,6 @@ pub mod anim;
 pub mod event;
 pub mod focus;
 pub mod gesture;
-pub mod hit_test;
 pub mod immediate;
 pub mod overlay;
 pub mod widget;

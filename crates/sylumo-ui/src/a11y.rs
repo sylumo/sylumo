@@ -1,6 +1,6 @@
-//! Accessibility semantics tree and platform-bridge scaffolding.
+//! Accessibility semantics tree and platform bridges.
 //!
-//! An in-process semantics tree and JSON dump exist for tests and tools.
+//! An in-process semantics tree and JSON dump are published after each presented frame.
 //! Phone backends publish those nodes to TalkBack and VoiceOver. Desktop
 //! AT-SPI, UI Automation, and NSAccessibility IPC are not connected yet.
 //! [`A11yTree::from_root`] walks the retained tree through [`Widget::child_widgets`].
@@ -394,7 +394,7 @@ mod uia {
 mod ax {
     //! NSAccessibility (AX) scaffolding that stores an in-process tree.
     //!
-    //! A real bridge would expose `NSAccessibilityElement` objects through the Objective-C runtime (`objc_msgSend`) in `sys/macos`. Until then this module keeps an in-process tree that tools and tests can inspect through [`AxBridge::tree`]. Platform NSAccessibility IPC is not connected yet.
+    //! A real bridge would expose `NSAccessibilityElement` objects through the Objective-C runtime (`objc_msgSend`) in `sylumo-macos`. Until then this module keeps an in-process tree that tools and tests can inspect through [`AxBridge::tree`]. Platform NSAccessibility IPC is not connected yet.
 
     use super::{A11yBridge, A11yTree};
 

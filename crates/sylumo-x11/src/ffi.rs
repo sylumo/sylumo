@@ -7,7 +7,6 @@
     non_camel_case_types,
     non_snake_case,
     non_upper_case_globals,
-    dead_code,
     clippy::upper_case_acronyms
 )]
 
@@ -24,6 +23,7 @@ pub type XID = c_ulong;
 pub type VisualID = c_ulong;
 pub type GC = *mut c_void;
 pub type KeySym = c_ulong;
+#[cfg(test)]
 pub type KeyCode = u8;
 
 pub const InputOutput: c_uint = 1;
@@ -70,11 +70,11 @@ pub const XA_STRING: Atom = 31;
 /// Root-window property holding the X resource database (`Xft.dpi` lives here).
 pub const XA_RESOURCE_MANAGER: Atom = 23;
 /// `WM_NORMAL_HINTS` property atom.
+#[cfg(test)]
 pub const XA_WM_NORMAL_HINTS: Atom = 40;
 
 // XSizeHints flags.
 pub const USPosition: c_long = 1 << 0;
-pub const USSize: c_long = 1 << 1;
 pub const PPosition: c_long = 1 << 2;
 pub const PSize: c_long = 1 << 3;
 pub const PMinSize: c_long = 1 << 4;
@@ -89,11 +89,9 @@ pub const XC_sb_v_double_arrow: c_uint = 116;
 pub const XC_xterm: c_uint = 152;
 
 pub const ZPixmap: c_int = 2;
-pub const XYBitmap: c_int = 0;
 
 pub const PropModeReplace: c_int = 0;
 pub const CWBackPixmap: c_ulong = 1 << 0;
-pub const CWBackPixel: c_ulong = 1 << 1;
 pub const CWBorderPixel: c_ulong = 1 << 3;
 pub const CWBitGravity: c_ulong = 1 << 4;
 pub const CWEventMask: c_ulong = 1 << 11;
@@ -132,33 +130,6 @@ pub struct Visual {
     pub blue_mask: c_ulong,
     pub bits_per_rgb: c_int,
     pub map_entries: c_int,
-}
-
-#[repr(C)]
-pub struct Depth {
-    pub depth: c_int,
-    pub nvisuals: c_int,
-    pub visuals: *mut Visual,
-}
-
-#[repr(C)]
-pub struct Screen {
-    pub ext_data: *mut c_void,
-    pub display: *mut Display,
-    pub root: Window,
-    pub width: c_int,
-    pub height: c_int,
-    pub mwidth: c_int,
-    pub mheight: c_int,
-    pub ndepths: c_int,
-    pub depths: *mut Depth,
-    pub root_depth: c_int,
-    pub root_visual: *mut Visual,
-    pub default_gc: GC,
-    pub cmap: Colormap,
-    pub white_pixel: c_ulong,
-    pub black_pixel: c_ulong,
-    // Remainder unused.
 }
 
 #[repr(C)]
@@ -423,9 +394,6 @@ unsafe extern "C" {
     pub fn XRootWindow(display: *mut Display, screen_number: c_int) -> Window;
     pub fn XDefaultVisual(display: *mut Display, screen_number: c_int) -> *mut Visual;
     pub fn XDefaultDepth(display: *mut Display, screen_number: c_int) -> c_int;
-    pub fn XDefaultColormap(display: *mut Display, screen_number: c_int) -> Colormap;
-    pub fn XBlackPixel(display: *mut Display, screen_number: c_int) -> c_ulong;
-    pub fn XWhitePixel(display: *mut Display, screen_number: c_int) -> c_ulong;
     pub fn XCreateColormap(
         display: *mut Display,
         window: Window,
@@ -453,7 +421,6 @@ unsafe extern "C" {
     pub fn XSync(display: *mut Display, discard: c_int) -> c_int;
     pub fn XPending(display: *mut Display) -> c_int;
     pub fn XNextEvent(display: *mut Display, event_return: *mut XEvent) -> c_int;
-    pub fn XPeekEvent(display: *mut Display, event_return: *mut XEvent) -> c_int;
     pub fn XInternAtom(
         display: *mut Display,
         atom_name: *const c_char,
@@ -511,7 +478,6 @@ unsafe extern "C" {
         width: c_uint,
         height: c_uint,
     ) -> c_int;
-    pub fn XConnectionNumber(display: *mut Display) -> c_int;
     pub fn XCreateSimpleWindow(
         display: *mut Display,
         parent: Window,
@@ -576,7 +542,6 @@ unsafe extern "C" {
     pub fn XFree(data: *mut c_void) -> c_int;
     pub fn XSetWMNormalHints(display: *mut Display, window: Window, hints: *mut XSizeHints);
     pub fn XResourceManagerString(display: *mut Display) -> *mut c_char;
-    pub fn XMoveWindow(display: *mut Display, window: Window, x: c_int, y: c_int) -> c_int;
     pub fn XQueryExtension(
         display: *mut Display,
         name: *const c_char,
@@ -600,17 +565,6 @@ unsafe extern "C" {
     pub fn XSetErrorHandler(
         handler: Option<unsafe extern "C" fn(*mut Display, *mut c_void) -> c_int>,
     ) -> Option<unsafe extern "C" fn(*mut Display, *mut c_void) -> c_int>;
-    pub fn XWarpPointer(
-        display: *mut Display,
-        src_w: Window,
-        dest_w: Window,
-        src_x: c_int,
-        src_y: c_int,
-        src_width: c_uint,
-        src_height: c_uint,
-        dest_x: c_int,
-        dest_y: c_int,
-    ) -> c_int;
 }
 
 // `_MOTIF_WM_HINTS` (Motif window-manager hints; honored by essentially every WM).
@@ -632,18 +586,9 @@ pub const XK_Page_Up: KeySym = 0xff55;
 pub const XK_Page_Down: KeySym = 0xff56;
 pub const XK_End: KeySym = 0xff57;
 pub const XK_space: KeySym = 0x20;
-pub const XK_Shift_L: KeySym = 0xffe1;
-pub const XK_Shift_R: KeySym = 0xffe2;
-pub const XK_Control_L: KeySym = 0xffe3;
-pub const XK_Control_R: KeySym = 0xffe4;
-pub const XK_Alt_L: KeySym = 0xffe9;
-pub const XK_Alt_R: KeySym = 0xffea;
-pub const XK_Meta_L: KeySym = 0xffe7;
-pub const XK_Meta_R: KeySym = 0xffe8;
 pub const XK_F1: KeySym = 0xffbe;
 
 pub const ShiftMask: c_uint = 1 << 0;
-pub const LockMask: c_uint = 1 << 1;
 pub const ControlMask: c_uint = 1 << 2;
 pub const Mod1Mask: c_uint = 1 << 3;
 pub const Mod4Mask: c_uint = 1 << 6;
@@ -684,8 +629,6 @@ pub const XIMPreeditCallbacks: c_ulong = 0x0002;
 pub const XIMPreeditPosition: c_ulong = 0x0004;
 pub const XIMPreeditNothing: c_ulong = 0x0008;
 pub const XIMPreeditNone: c_ulong = 0x0010;
-pub const XIMStatusArea: c_ulong = 0x0100;
-pub const XIMStatusCallbacks: c_ulong = 0x0200;
 pub const XIMStatusNothing: c_ulong = 0x0400;
 pub const XIMStatusNone: c_ulong = 0x0800;
 
@@ -793,6 +736,7 @@ unsafe extern "C" {
 /// glibc `LC_CTYPE`.
 pub const LC_CTYPE: c_int = 0;
 
+#[cfg(test)]
 unsafe extern "C" {
     pub fn XKeysymToKeycode(display: *mut Display, keysym: KeySym) -> KeyCode;
 }

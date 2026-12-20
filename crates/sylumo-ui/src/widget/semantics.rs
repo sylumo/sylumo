@@ -83,8 +83,4 @@ impl Semantics {
         }
         self
     }
-
-    pub fn has_state(&self, state: &str) -> bool {
-        self.states.iter().any(|s| s == state)
-    }
 }

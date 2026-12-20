@@ -88,7 +88,7 @@ EditableLabel::new("Rename me")
 Key / value pairs.
 
 ```rust
-DescriptionList::new([("Name", "sylumo"), ("Version", "0.1.0-alpha")])
+DescriptionList::new([("Name"), ("Version")])
     .key_width(120.0);
 ```
 
@@ -599,7 +599,6 @@ FilePicker::new("Choose...")
 DropZone::new("Drop a path").on_drop(|p, cx| { let _ = p; cx.request_redraw(); });
 // Enter / click opens the native file dialog; DropZone also accepts Event::Drop paths.
 // Desktop returns the path immediately. Android / iOS pickers finish later as `Event::FileDialog`.
-// Android opens `ACTION_OPEN_DOCUMENT_TREE` and returns the tree URI. iOS opens a folder document picker and returns the folder path. Both finish later as `Event::FileDialog`.
 ```
 
 Example: `ex_pickers`.

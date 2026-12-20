@@ -56,7 +56,7 @@ Expand-Archive sylumo-windows.zip -DestinationPath .
 .\sylumo.exe --help
 ```
 
-Building applications also needs a Rust toolchain and the native packages in [`docs/dev-packages.md`](docs/dev-packages.md). A source build of the tool is in [`docs/development.md`](docs/development.md).
+Building applications needs Rust 1.100 and the native packages in [`docs/dev-packages.md`](docs/dev-packages.md). A source build of the tool is in [`docs/development.md`](docs/development.md).
 
 ## New project
 
@@ -76,7 +76,7 @@ Examples: [`docs/examples.md`](docs/examples.md).
 
 ```toml
 [dependencies]
-sylumo = "0.1.0-alpha"
+sylumo = "0.1.0-alpha.1"
 ```
 
 ```rust

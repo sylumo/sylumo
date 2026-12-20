@@ -4,7 +4,6 @@
     non_camel_case_types,
     non_snake_case,
     non_upper_case_globals,
-    dead_code,
     improper_ctypes,
     clashing_extern_declarations
 )]
@@ -86,8 +85,6 @@ unsafe extern "C-unwind" {
     #[link_name = "objc_msgSend"]
     pub fn msg_send_point_id(receiver: Id, sel: Sel, view: Id) -> CGPoint;
     #[link_name = "objc_msgSend"]
-    pub fn msg_send_id_sel_id_bool(receiver: Id, sel: Sel, a: Sel, b: Id, c: bool) -> Id;
-    #[link_name = "objc_msgSend"]
     pub fn msg_send_id_id_sel(receiver: Id, sel: Sel, a: Id, b: Sel) -> Id;
     #[link_name = "objc_msgSend"]
     pub fn msg_send_void_id_id(receiver: Id, sel: Sel, a: Id, b: Id);
@@ -102,13 +99,9 @@ unsafe extern "C-unwind" {
     #[link_name = "objc_msgSend"]
     pub fn msg_send_id_i64(receiver: Id, sel: Sel, arg: i64) -> Id;
     #[link_name = "objc_msgSend"]
-    pub fn msg_send_void_bool_id(receiver: Id, sel: Sel, a: bool, b: Id);
-    #[link_name = "objc_msgSend"]
     pub fn msg_send_u64(receiver: Id, sel: Sel) -> u64;
     #[link_name = "objc_msgSend"]
     pub fn msg_send_void_u64(receiver: Id, sel: Sel, arg: u64);
-    #[link_name = "objc_msgSend"]
-    pub fn msg_send_i64_id(receiver: Id, sel: Sel, arg: Id) -> i64;
 }
 
 #[link(name = "QuartzCore", kind = "framework")]

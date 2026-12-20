@@ -46,10 +46,6 @@ impl Framebuffer {
         &self.pixels
     }
 
-    pub fn pixels_mut(&mut self) -> &mut [u8] {
-        &mut self.pixels
-    }
-
     pub fn resize(&mut self, width: u32, height: u32) {
         self.width = width;
         self.height = height;
@@ -371,21 +367,6 @@ impl Framebuffer {
             }
         }
         self.mark_dirty_rect(dst_box);
-    }
-
-    /// Encodes as PNG (pure Rust, uncompressed deflate) and writes to `path`.
-    pub fn write_png(&self, path: impl AsRef<Path>) -> Result<()> {
-        let bytes = crate::gfx::png::encode_png(self.width, self.height, &self.pixels)?;
-        std::fs::write(path, bytes)?;
-        Ok(())
-    }
-
-    /// Builds a framebuffer from PNG bytes (requires `feature = "png"`).
-    pub fn from_png(bytes: &[u8]) -> Result<Self> {
-        let (w, h, pixels) = crate::gfx::png::decode_png(bytes)?;
-        let mut fb = Self::new(w, h);
-        fb.pixels.copy_from_slice(&pixels);
-        Ok(fb)
     }
 
     /// Writes binary PPM (P6) without an external image crate.

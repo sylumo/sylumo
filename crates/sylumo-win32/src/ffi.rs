@@ -3,17 +3,11 @@
 //! # Safety
 //! Raw system ABI; every caller must honor Win32 contracts (valid handles, correct message parameters, and so on).
 
-#![allow(
-    non_camel_case_types,
-    non_snake_case,
-    non_upper_case_globals,
-    dead_code
-)]
+#![allow(non_camel_case_types, non_snake_case, non_upper_case_globals)]
 
 use std::os::raw::{c_int, c_long, c_uint, c_void};
 
 pub type BOOL = i32;
-pub type BYTE = u8;
 pub type DWORD = u32;
 pub type UINT = c_uint;
 pub type WORD = u16;
@@ -28,7 +22,6 @@ pub type HWND = *mut c_void;
 pub type HINSTANCE = *mut c_void;
 pub type HMODULE = *mut c_void;
 pub type HDC = *mut c_void;
-pub type HBITMAP = *mut c_void;
 pub type HGDIOBJ = *mut c_void;
 pub type HBRUSH = *mut c_void;
 pub type HCURSOR = *mut c_void;
@@ -37,13 +30,10 @@ pub type HFONT = *mut c_void;
 pub type WndProc =
     unsafe extern "system" fn(hwnd: HWND, msg: UINT, wparam: WPARAM, lparam: LPARAM) -> LRESULT;
 
-pub const TRUE: BOOL = 1;
 pub const FALSE: BOOL = 0;
 
 pub const CW_USEDEFAULT: i32 = 0x80000000_u32 as i32;
 
-pub const WM_NULL: UINT = 0x0000;
-pub const WM_CREATE: UINT = 0x0001;
 pub const WM_DESTROY: UINT = 0x0002;
 pub const WM_CLOSE: UINT = 0x0010;
 pub const WM_SETFOCUS: UINT = 0x0007;
@@ -70,11 +60,9 @@ pub const WM_IME_STARTCOMPOSITION: UINT = 0x010D;
 pub const WM_IME_ENDCOMPOSITION: UINT = 0x010E;
 pub const WM_IME_COMPOSITION: UINT = 0x010F;
 pub const WM_IME_SETCONTEXT: UINT = 0x0281;
-pub const WM_SETTINGCHANGE: UINT = 0x001A;
 
 // IME flags.
 pub const GCS_COMPSTR: DWORD = 0x0008;
-pub const GCS_CURSORPOS: DWORD = 0x0080;
 pub const GCS_RESULTSTR: DWORD = 0x0800;
 pub const ISC_SHOWUICOMPOSITIONWINDOW: LPARAM = (1u32 << 31) as usize as isize;
 pub const CFS_POINT: DWORD = 0x0002;
@@ -222,7 +210,6 @@ pub const GWLP_USERDATA: c_int = -21;
 pub const GWL_STYLE: c_int = -16;
 
 pub const PM_REMOVE: UINT = 0x0001;
-pub const PM_NOREMOVE: UINT = 0x0000;
 
 pub const VK_SHIFT: i32 = 0x10;
 pub const VK_CONTROL: i32 = 0x11;
@@ -286,16 +273,6 @@ pub struct MSG {
 pub struct POINT {
     pub x: i32,
     pub y: i32,
-}
-
-#[repr(C)]
-pub struct PAINTSTRUCT {
-    pub hdc: HDC,
-    pub fErase: BOOL,
-    pub rcPaint: RECT,
-    pub fRestore: BOOL,
-    pub fIncUpdate: BOOL,
-    pub rgbReserved: [BYTE; 32],
 }
 
 #[repr(C)]
@@ -400,7 +377,6 @@ unsafe extern "system" {
         cy: c_int,
         flags: UINT,
     ) -> BOOL;
-    pub fn GetClientRect(hwnd: HWND, rect: *mut RECT) -> BOOL;
     pub fn InvalidateRect(hwnd: HWND, rect: *const RECT, erase: BOOL) -> BOOL;
     pub fn PeekMessageW(
         msg: *mut MSG,
@@ -417,7 +393,6 @@ unsafe extern "system" {
     ) -> BOOL;
     pub fn TranslateMessage(msg: *const MSG) -> BOOL;
     pub fn DispatchMessageW(msg: *const MSG) -> LRESULT;
-    pub fn PostQuitMessage(exit_code: c_int);
     pub fn SetWindowLongPtrW(hwnd: HWND, index: c_int, new_long: isize) -> isize;
     pub fn GetWindowLongPtrW(hwnd: HWND, index: c_int) -> isize;
     pub fn GetKeyState(n_virt_key: c_int) -> i16;
@@ -437,15 +412,6 @@ unsafe extern "system" {
 
 #[link(name = "gdi32")]
 unsafe extern "system" {
-    pub fn CreateDIBSection(
-        hdc: HDC,
-        pbmi: *const BITMAPINFO,
-        usage: UINT,
-        ppv_bits: *mut *mut c_void,
-        section: *mut c_void,
-        offset: DWORD,
-    ) -> HBITMAP;
-    pub fn DeleteObject(ho: HGDIOBJ) -> BOOL;
     pub fn StretchDIBits(
         hdc: HDC,
         x_dest: c_int,
@@ -461,17 +427,6 @@ unsafe extern "system" {
         usage: UINT,
         rop: DWORD,
     ) -> c_int;
-    pub fn BitBlt(
-        hdc: HDC,
-        x: c_int,
-        y: c_int,
-        cx: c_int,
-        cy: c_int,
-        hdc_src: HDC,
-        x1: c_int,
-        y1: c_int,
-        rop: DWORD,
-    ) -> BOOL;
 }
 
 pub const CF_UNICODETEXT: UINT = 13;

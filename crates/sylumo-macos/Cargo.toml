@@ -4,8 +4,12 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 documentation = "https://docs.rs/sylumo-macos"
-description = "Sylumo sylumo-macos backend"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+description = "Sylumo macOS backend"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 sylumo-core = { workspace = true }

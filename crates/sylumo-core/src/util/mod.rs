@@ -1,9 +1,5 @@
-//! Internal utilities: IDs, generational arenas.
+//! Widget identifiers.
 
-mod arena;
 mod id;
-mod slotmap;
 
-pub use arena::Arena;
-pub use id::{IdGenerator, NodeId, WidgetId};
-pub use slotmap::{Key, SlotMap};
+pub use id::WidgetId;

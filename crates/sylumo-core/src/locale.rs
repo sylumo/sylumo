@@ -147,11 +147,6 @@ impl Locale {
     }
 }
 
-/// Formats an integer with ASCII digits, independent of locale.
-pub fn format_int(n: i64) -> String {
-    n.to_string()
-}
-
 fn group_digits(digits: &str, sep: Option<char>) -> String {
     let Some(sep) = sep else {
         return digits.to_string();
@@ -223,11 +218,6 @@ pub fn format_date(year: i32, month: u32, day: u32) -> String {
 /// Formats 24-hour `HH:MM`.
 pub fn format_time(hour: u32, minute: u32) -> String {
     format!("{hour:02}:{minute:02}")
-}
-
-/// Mirrors start and end for RTL layout.
-pub fn mirror_start_end(rtl: bool, start: f32, end: f32) -> (f32, f32) {
-    if rtl { (end, start) } else { (start, end) }
 }
 
 #[cfg(test)]

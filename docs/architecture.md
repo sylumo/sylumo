@@ -55,10 +55,9 @@ Workspace layout:
 | `immediate` | Immediate-mode helper over `Painter`                                                                     |
 | `a11y`      | Semantics tree + JSON dump; optional in-process bridges                                                  |
 | `focus`     | `FocusManager`: tab order, modal traps, restore focus                                                    |
-| `hit_test`  | Point -> widget helpers                                                                                  |
 | `overlay`   | `OverlayHost`: popups / menus / toasts above the root                                                    |
 | `locale`    | `Locale`, RTL hint, locale-neutral formatting                                                            |
-| `util`      | `WidgetId`, small helpers                                                                                |
+| `util`      | `WidgetId`                                                                                               |
 
 ## Theme tokens
 
@@ -93,7 +92,7 @@ Public API modules do not expose `unsafe` functions.
 3. Hit-test in `event` with `bounds.contains(pos)`. Phone backends also synthesize `Pointer*` for the primary finger.
 4. Re-export from `widget/mod.rs`.
 5. Call `cx.request_redraw()` when state changes.
-6. Optionally return `Semantics` for a11y scaffolding, and implement `child_widgets` on containers.
+6. Optionally return `Semantics` for accessibility, and implement `child_widgets` on containers.
 
 ## Adding a platform backend
 

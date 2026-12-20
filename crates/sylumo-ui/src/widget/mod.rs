@@ -166,12 +166,12 @@ pub trait Widget {
 
     fn bounds(&self) -> Rect;
 
-    /// Optional semantics for the accessibility stub.
+    /// Optional accessibility semantics for this widget.
     fn semantics(&self) -> Option<Semantics> {
         None
     }
 
-    /// Child widgets for tree walking (accessibility, tooling, and hit tests).
+    /// Child widgets for tree walking (accessibility and tooling).
     ///
     /// Containers override this; leaves keep the empty default.
     fn child_widgets(&self) -> Vec<&dyn Widget> {

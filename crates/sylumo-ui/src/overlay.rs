@@ -50,20 +50,12 @@ impl OverlayHost {
         self.overlays.retain(|o| o.id != id);
     }
 
-    pub fn clear_overlays(&mut self) {
-        self.overlays.clear();
-    }
-
     pub fn len(&self) -> usize {
         self.overlays.len()
     }
 
     pub fn is_empty(&self) -> bool {
         self.overlays.is_empty()
-    }
-
-    pub fn root_mut(&mut self) -> Option<&mut BoxedWidget> {
-        self.root.as_mut()
     }
 }
 

@@ -37,9 +37,7 @@ pub fn run() -> sylumo::Result<()> {
                 )
                 .child(Heading::new("Description list").scale(TypeScale::Title))
                 .child(DescriptionList::new([
-                    ("Name", "sylumo"),
-                    ("Version", "0.1.0-alpha"),
-                    ("License", "MIT"),
+                    ("Name", "Sylumo"),
                 ])),
         ),
     );

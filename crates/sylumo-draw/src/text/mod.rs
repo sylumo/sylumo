@@ -5,10 +5,8 @@ mod caret;
 mod font;
 
 pub mod bidi;
-pub mod cache;
 pub mod fallback;
 pub mod layout;
-pub mod rich;
 pub mod shaper;
 pub mod unicode;
 
@@ -23,10 +21,8 @@ pub use font::{
 };
 
 pub use bidi::{BidiRun, visual_order, visual_order_fallback};
-pub use cache::{ShapeCache, ShapeCacheStats, ShapeKey};
 pub use fallback::{FontChain, FontFamily, FontRole};
 pub use layout::{LayoutLine, LayoutOptions, TextAlign, TextLayout, layout_text};
-pub use rich::{RichText, SpanStyle, TextSpan};
 #[cfg(feature = "sys-fonts")]
 pub use shaper::shape_with_sys_font;
 pub use shaper::{GlyphInfo, GlyphRun, GlyphSource, shape, shape_simple, shape_with_measurer};
@@ -217,9 +213,6 @@ impl Font {
         if self.measure_line(text, scale).width <= max_width {
             return text.to_string();
         }
-        #[cfg(feature = "sys-fonts")]
-        const ELLIPSIS: &str = "...";
-        #[cfg(not(feature = "sys-fonts"))]
         const ELLIPSIS: &str = "...";
         let budget = max_width - self.measure_line(ELLIPSIS, scale).width;
         if budget < 0.0 {
