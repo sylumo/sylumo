@@ -22,10 +22,49 @@ Current platform libraries:
 Optional features can also link `libpng`, `libjpeg`, HarfBuzz, and FriBidi.
 See [`docs/dev-packages.md`](docs/dev-packages.md).
 
-## New project
+## Install
+
+Download the archive for your platform:
+
+- Linux: [`sylumo-linux.tar.gz`](https://github.com/sylumo/sylumo/releases/latest/download/sylumo-linux.tar.gz) (`sylumo`)
+- Windows: [`sylumo-windows.zip`](https://github.com/sylumo/sylumo/releases/latest/download/sylumo-windows.zip) (`sylumo.exe`)
+- macOS: [`sylumo-macos.tar.gz`](https://github.com/sylumo/sylumo/releases/latest/download/sylumo-macos.tar.gz) (`sylumo`)
+
+Each archive contains the binary, `LICENSE`, and `README.md`. All releases: [GitHub Releases](https://github.com/sylumo/sylumo/releases).
+
+Put the binary on `PATH`, then check the install:
 
 ```bash
-sylumo new my_app --path .
+sylumo --help
+```
+
+Linux and macOS:
+
+```bash
+tar -xzf sylumo-linux.tar.gz
+chmod +x sylumo
+sudo mv sylumo /usr/local/bin/sylumo
+```
+
+On macOS use `sylumo-macos.tar.gz`.
+
+Windows PowerShell:
+
+```powershell
+Expand-Archive sylumo-windows.zip -DestinationPath .
+# Add this folder to PATH, then run:
+.\sylumo.exe --help
+```
+
+Building applications also needs a Rust toolchain and the native packages in [`docs/dev-packages.md`](docs/dev-packages.md). A source build of the tool is in [`docs/development.md`](docs/development.md).
+
+## New project
+
+Until the crate is published on crates.io, clone this repository and pass `--path` to that checkout:
+
+```bash
+git clone https://github.com/sylumo/sylumo.git
+sylumo new my_app --path sylumo
 cd my_app
 cargo run
 ```

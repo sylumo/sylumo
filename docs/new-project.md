@@ -8,7 +8,7 @@ The `sylumo` binary writes an application skeleton for Linux, Windows, macOS, An
 sylumo new my_app --path .
 ```
 
-`sylumo --help` prints the tool usage. Building the binary from a checkout is in [`development.md`](development.md).
+`sylumo --help` prints the tool usage. Download and install steps are in the [README](../README.md#install). Building the binary from a checkout is in [`development.md`](development.md).
 
 Until the crate is published, `--path` must point at a local Sylumo checkout: the workspace root or `crates/sylumo`. Without `--path`, the skeleton depends on `sylumo = "0.1.0-alpha"` and will not build yet.
 
