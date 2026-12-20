@@ -1,0 +1,70 @@
+name: sylumo
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "**"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+permissions:
+  contents: write
+
+jobs:
+  binary:
+    name: binary (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            bin: sylumo
+            asset: sylumo-linux
+          - os: windows-latest
+            bin: sylumo.exe
+            asset: sylumo-windows.exe
+          - os: macos-latest
+            bin: sylumo
+            asset: sylumo-macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Dev build
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        run: cargo build -p sylumo --bin sylumo --no-default-features
+      - name: Release build
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+        run: cargo build --release -p sylumo --bin sylumo --no-default-features
+      - name: Check sylumo help
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            ./target/release/${{ matrix.bin }} --help
+          else
+            ./target/debug/${{ matrix.bin }} --help
+          fi
+      - name: Stage binary
+        shell: bash
+        run: |
+          mkdir -p dist
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            cp "target/release/${{ matrix.bin }}" "dist/${{ matrix.asset }}"
+          else
+            cp "target/debug/${{ matrix.bin }}" "dist/${{ matrix.asset }}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ startsWith(github.ref, 'refs/tags/') && 'sylumo-release' || 'sylumo-dev' }}-${{ matrix.os }}
+          path: dist/${{ matrix.asset }}
+          if-no-files-found: error
+      - name: Publish GitHub Release
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.asset }}

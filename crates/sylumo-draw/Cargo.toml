@@ -1,0 +1,17 @@
+[package]
+name = "sylumo-draw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sylumo layout, paint services, and text"
+
+[features]
+default = []
+sys-fonts = []
+harfbuzz = []
+bidi = []
+png = []
+jpeg = []
+
+[dependencies]
+sylumo-core = { path = "../sylumo-core" }

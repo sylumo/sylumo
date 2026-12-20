@@ -1,0 +1,11 @@
+[package]
+name = "sylumo-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sylumo platform trait"
+
+[dependencies]
+sylumo-core = { path = "../sylumo-core" }
+sylumo-draw = { path = "../sylumo-draw" }
+sylumo-ui = { path = "../sylumo-ui" }

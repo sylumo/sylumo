@@ -1,0 +1,35 @@
+[package]
+name = "{{crate_name}}"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "{{crate_name}}"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "{{crate_name}}"
+path = "src/main.rs"
+
+[workspace]
+resolver = "3"
+
+[features]
+wayland = ["sylumo/wayland"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+sylumo = { {{sylumo_dep}}, default-features = false, features = ["x11", "sys-fonts"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+sylumo = { {{sylumo_dep}}, default-features = false, features = ["win32", "sys-fonts"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+sylumo = { {{sylumo_dep}}, default-features = false, features = ["macos", "sys-fonts"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+sylumo = { {{sylumo_dep}}, default-features = false, features = ["android", "sys-fonts"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+sylumo = { {{sylumo_dep}}, default-features = false, features = ["ios", "sys-fonts"] }

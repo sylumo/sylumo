@@ -1,0 +1,20 @@
+[package]
+name = "sylumo-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sylumo widgets and UI runtime types"
+
+[features]
+default = []
+a11y = []
+debug-layout = []
+sys-fonts = ["sylumo-draw/sys-fonts"]
+png = ["sylumo-draw/png"]
+jpeg = ["sylumo-draw/jpeg"]
+harfbuzz = ["sylumo-draw/harfbuzz"]
+bidi = ["sylumo-draw/bidi"]
+
+[dependencies]
+sylumo-core = { path = "../sylumo-core" }
+sylumo-draw = { path = "../sylumo-draw", default-features = false }

@@ -1,0 +1,43 @@
+[package]
+name = "sylumo"
+version.workspace = true
+edition.workspace = true
+description = "Sylumo - utilitarian retained-mode UI toolkit for Rust"
+license.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "gui", "retained", "framework", "unicode"]
+categories = ["gui"]
+
+[features]
+default = ["x11", "sys-fonts"]
+x11 = ["dep:sylumo-x11"]
+wayland = ["dep:sylumo-wayland"]
+win32 = ["dep:sylumo-win32"]
+macos = ["dep:sylumo-macos"]
+android = ["dep:sylumo-android"]
+ios = ["dep:sylumo-ios"]
+debug-layout = ["sylumo-ui/debug-layout"]
+sys-fonts = ["sylumo-draw/sys-fonts", "sylumo-ui/sys-fonts"]
+harfbuzz = ["sylumo-draw/harfbuzz"]
+bidi = ["sylumo-draw/bidi"]
+a11y = ["sylumo-ui/a11y"]
+# PNG decoding via the system libpng (FFI, no Cargo deps). Encoding is always on.
+png = ["sylumo-draw/png"]
+# JPEG decoding via the system libjpeg / libjpeg-turbo (FFI, no Cargo deps).
+jpeg = ["sylumo-draw/jpeg"]
+
+[lib]
+name = "sylumo"
+path = "src/lib.rs"
+
+[dependencies]
+sylumo-core = { path = "../sylumo-core" }
+sylumo-draw = { path = "../sylumo-draw", default-features = false }
+sylumo-ui = { path = "../sylumo-ui", default-features = false }
+sylumo-platform = { path = "../sylumo-platform" }
+sylumo-x11 = { path = "../sylumo-x11", optional = true }
+sylumo-wayland = { path = "../sylumo-wayland", optional = true }
+sylumo-win32 = { path = "../sylumo-win32", optional = true }
+sylumo-macos = { path = "../sylumo-macos", optional = true }
+sylumo-android = { path = "../sylumo-android", optional = true }
+sylumo-ios = { path = "../sylumo-ios", optional = true }

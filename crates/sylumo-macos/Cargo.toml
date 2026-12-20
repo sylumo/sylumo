@@ -1,0 +1,12 @@
+[package]
+name = "sylumo-macos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sylumo sylumo-macos backend"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+sylumo-core = { path = "../sylumo-core" }
+sylumo-draw = { path = "../sylumo-draw" }
+sylumo-ui = { path = "../sylumo-ui" }
+sylumo-platform = { path = "../sylumo-platform" }

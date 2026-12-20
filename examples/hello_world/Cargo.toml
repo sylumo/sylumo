@@ -1,0 +1,35 @@
+[package]
+name = "hello_world"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "hello_world"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "hello_world"
+path = "src/main.rs"
+
+[workspace]
+resolver = "3"
+
+[features]
+wayland = ["sylumo/wayland"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["x11", "sys-fonts"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["win32", "sys-fonts"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["macos", "sys-fonts"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["android", "sys-fonts"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["ios", "sys-fonts"] }

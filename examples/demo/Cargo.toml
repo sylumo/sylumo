@@ -1,0 +1,166 @@
+[package]
+name = "demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+default-run = "hello"
+
+[lib]
+name = "demo"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[workspace]
+resolver = "3"
+
+[features]
+wayland = ["sylumo/wayland"]
+debug-layout = ["sylumo/debug-layout"]
+harfbuzz = ["sylumo/harfbuzz"]
+bidi = ["sylumo/bidi"]
+a11y = ["sylumo/a11y"]
+png = ["sylumo/png"]
+jpeg = ["sylumo/jpeg"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["x11", "sys-fonts"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["win32", "sys-fonts"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["macos", "sys-fonts"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["android", "sys-fonts"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+sylumo = { path = "../../crates/sylumo", default-features = false, features = ["ios", "sys-fonts"] }
+
+[[bin]]
+name = "hello"
+path = "src/launch/hello.rs"
+
+[[bin]]
+name = "counter"
+path = "src/launch/counter.rs"
+
+[[bin]]
+name = "form"
+path = "src/launch/form.rs"
+
+[[bin]]
+name = "scroll"
+path = "src/launch/scroll.rs"
+
+[[bin]]
+name = "dialog"
+path = "src/launch/dialog.rs"
+
+[[bin]]
+name = "list_menu"
+path = "src/launch/list_menu.rs"
+
+[[bin]]
+name = "gallery"
+path = "src/launch/gallery.rs"
+
+[[bin]]
+name = "anim"
+path = "src/launch/anim.rs"
+
+[[bin]]
+name = "immediate"
+path = "src/launch/immediate.rs"
+
+[[bin]]
+name = "util_gallery"
+path = "src/launch/util_gallery.rs"
+
+[[bin]]
+name = "i18n_kitchen_sink"
+path = "src/launch/i18n_kitchen_sink.rs"
+
+[[bin]]
+name = "settings"
+path = "src/launch/settings.rs"
+
+[[bin]]
+name = "table_demo"
+path = "src/launch/table_demo.rs"
+
+[[bin]]
+name = "desktop_app"
+path = "src/launch/desktop_app.rs"
+
+[[bin]]
+name = "ex_basics"
+path = "src/launch/ex_basics.rs"
+
+[[bin]]
+name = "ex_controls"
+path = "src/launch/ex_controls.rs"
+
+[[bin]]
+name = "ex_feedback"
+path = "src/launch/ex_feedback.rs"
+
+[[bin]]
+name = "ex_layout"
+path = "src/launch/ex_layout.rs"
+
+[[bin]]
+name = "ex_text"
+path = "src/launch/ex_text.rs"
+
+[[bin]]
+name = "ex_chrome"
+path = "src/launch/ex_chrome.rs"
+
+[[bin]]
+name = "ex_tree"
+path = "src/launch/ex_tree.rs"
+
+[[bin]]
+name = "ex_data_table"
+path = "src/launch/ex_data_table.rs"
+
+[[bin]]
+name = "ex_split"
+path = "src/launch/ex_split.rs"
+
+[[bin]]
+name = "ex_tabs"
+path = "src/launch/ex_tabs.rs"
+
+[[bin]]
+name = "ex_menubar"
+path = "src/launch/ex_menubar.rs"
+
+[[bin]]
+name = "ex_command_palette"
+path = "src/launch/ex_command_palette.rs"
+
+[[bin]]
+name = "ex_pickers"
+path = "src/launch/ex_pickers.rs"
+
+[[bin]]
+name = "ex_textarea"
+path = "src/launch/ex_textarea.rs"
+
+[[bin]]
+name = "ex_window_chrome"
+path = "src/launch/ex_window_chrome.rs"
+
+[[bin]]
+name = "ex_router"
+path = "src/launch/ex_router.rs"
+
+[[bin]]
+name = "ex_image"
+path = "src/launch/ex_image.rs"
+
+[[bin]]
+name = "ex_toast"
+path = "src/launch/ex_toast.rs"

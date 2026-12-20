@@ -1,0 +1,12 @@
+[package]
+name = "sylumo-ios"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sylumo iOS UIKit backend"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+sylumo-core = { path = "../sylumo-core" }
+sylumo-draw = { path = "../sylumo-draw" }
+sylumo-ui = { path = "../sylumo-ui" }
+sylumo-platform = { path = "../sylumo-platform" }
