@@ -3,6 +3,9 @@ name = "sylumo-ios"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/sylumo-ios"
 description = "Sylumo iOS UIKit backend"
 
 [target.'cfg(target_os = "ios")'.dependencies]

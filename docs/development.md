@@ -25,7 +25,7 @@ cargo build --release -p sylumo --bin sylumo --no-default-features
 
 The binary is `target/release/sylumo` (`sylumo.exe` on Windows).
 
-GitHub Actions builds the `sylumo` binary on Linux, Windows, and macOS: [`.github/workflows/sylumo.yml`](../.github/workflows/sylumo.yml). A push to `main` makes a debug build. A tag makes a release build. Artifacts and GitHub Release files are archives: `sylumo-linux.tar.gz`, `sylumo-windows.zip`, and `sylumo-macos.tar.gz`. Each archive contains the binary, `LICENSE`, and `README.md`.
+GitHub Actions builds the `sylumo` binary on Linux, Windows, and macOS: [`.github/workflows/sylumo.yml`](../.github/workflows/sylumo.yml). A push to `main` makes a debug build. A tag makes a release build. Artifacts and GitHub Release files are archives: `sylumo-linux.tar.gz`, `sylumo-windows.zip`, and `sylumo-macos.tar.gz`. Each archive contains the binary.
 
 Until the crate is published on crates.io, a local app can depend on this checkout:
 

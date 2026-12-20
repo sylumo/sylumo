@@ -3,6 +3,9 @@ name = "sylumo-x11"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/sylumo-x11"
 description = "Sylumo sylumo-x11 backend"
 
 [dependencies]

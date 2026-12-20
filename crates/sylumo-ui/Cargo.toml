@@ -3,6 +3,9 @@ name = "sylumo-ui"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/sylumo-ui"
 description = "Sylumo widgets and UI runtime types"
 
 [features]

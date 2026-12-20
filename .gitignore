@@ -1,9 +1,1 @@
 /target
-examples/hello_world/target/
-examples/hello_world/android/build/
-examples/hello_world/android/debug.keystore
-examples/hello_world/ios/target/
-examples/demo/target/
-examples/demo/android/build/
-examples/demo/android/debug.keystore
-examples/demo/ios/target/

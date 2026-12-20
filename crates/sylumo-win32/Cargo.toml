@@ -3,6 +3,9 @@ name = "sylumo-win32"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/sylumo-win32"
 description = "Sylumo sylumo-win32 backend"
 
 [target.'cfg(target_os = "windows")'.dependencies]

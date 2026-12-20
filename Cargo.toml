@@ -19,3 +19,5 @@ default-members = ["crates/sylumo"]
 version = "0.1.0-alpha"
 edition = "2024"
 license = "MIT"
+repository = "https://github.com/sylumo/sylumo"
+homepage = "https://github.com/sylumo/sylumo"

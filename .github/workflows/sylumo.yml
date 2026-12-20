@@ -58,7 +58,6 @@ jobs:
           else
             cp "target/debug/${{ matrix.bin }}" "dist/pkg/${{ matrix.bin }}"
           fi
-          cp LICENSE README.md dist/pkg/
           if [[ "${{ runner.os }}" == "Windows" ]]; then
             powershell -NoProfile -Command "Compress-Archive -Path dist/pkg/* -DestinationPath dist/${{ matrix.archive }} -Force"
           else

@@ -30,7 +30,7 @@ Download the archive for your platform:
 - Windows: [`sylumo-windows.zip`](https://github.com/sylumo/sylumo/releases/latest/download/sylumo-windows.zip) (`sylumo.exe`)
 - macOS: [`sylumo-macos.tar.gz`](https://github.com/sylumo/sylumo/releases/latest/download/sylumo-macos.tar.gz) (`sylumo`)
 
-Each archive contains the binary, `LICENSE`, and `README.md`. All releases: [GitHub Releases](https://github.com/sylumo/sylumo/releases).
+All releases: [GitHub Releases](https://github.com/sylumo/sylumo/releases).
 
 Put the binary on `PATH`, then check the install:
 
@@ -60,10 +60,9 @@ Building applications also needs a Rust toolchain and the native packages in [`d
 
 ## New project
 
-Until the crate is published on crates.io, clone this repository and pass `--path` to that checkout:
+Until the crate is published on crates.io, pass `--path` to a local Sylumo checkout:
 
 ```bash
-git clone https://github.com/sylumo/sylumo.git
 sylumo new my_app --path sylumo
 cd my_app
 cargo run
